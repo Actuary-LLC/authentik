@@ -9,7 +9,7 @@ on:
       - ".github/workflows/deploy.yaml"
 jobs:
   checkout-repository:
-    runs-on: [traefik]
+    runs-on: [coral]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -18,7 +18,7 @@ jobs:
           ref: 'main'       
   deploy-authentik:
     needs: checkout-repository
-    runs-on: [traefik]
+    runs-on: [coral]
     env:
       AUTHENTIK_POSTGRESQL__USER: ${{ vars.POSTGRES_USER }}
       AUTHENTIK_POSTGRESQL__PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
